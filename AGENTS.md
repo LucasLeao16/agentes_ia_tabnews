@@ -15,10 +15,13 @@ Implementação do [TabNews](https://www.tabnews.com.br) utilizando agentes de I
 ## Comandos
 
 - `npm install` — instala as dependências
-- `npm run dev` — inicia o servidor de desenvolvimento
+- `npm run dev` — sobe o banco de dados e inicia o servidor de desenvolvimento
+- `npm run services:up` — sobe o banco de dados (PostgreSQL no Docker)
+- `npm run services:stop` — para o banco de dados
+- `npm run services:down` — remove o container do banco de dados
 - `npm run build` — gera o build de produção
 - `npm start` — inicia o servidor de produção (após o build)
-- `npm test` — gera o build, sobe o servidor e roda os testes com Vitest
+- `npm test` — sobe o banco, gera o build, sobe o servidor e roda os testes com Vitest
 - `npm run lint` — verifica o código com ESLint
 - `npm run lint:fix` — corrige automaticamente o que o ESLint conseguir
 - `npm run format` — formata os arquivos com Prettier
@@ -28,4 +31,5 @@ Implementação do [TabNews](https://www.tabnews.com.br) utilizando agentes de I
 
 - Escreva textos da interface, commits e documentação em português.
 - Mantenha as mudanças pequenas e focadas no que foi pedido.
+- Toda rota precisa de um teste E2E em `tests/`, que faz requisições ao servidor e usa o banco de dados de verdade, sem mocks.
 - Antes de concluir uma tarefa, rode `npm run format` e `npm run lint`.
