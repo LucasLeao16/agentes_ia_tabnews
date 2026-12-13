@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
+import { query } from "../infra/database.js";
 
 const PORTA = 3100;
 const URL_BASE = `http://localhost:${PORTA}`;
@@ -25,7 +26,25 @@ async function aguardarServidor(processo, limiteEmMs = 30_000) {
   throw new Error(`O servidor não respondeu em ${limiteEmMs} ms`);
 }
 
+async function aguardarBancoDeDados(limiteEmMs = 30_000) {
+  const inicio = Date.now();
+
+  while (Date.now() - inicio < limiteEmMs) {
+    try {
+      await query("SELECT 1;");
+      return;
+    } catch {
+      await new Promise((resolver) => setTimeout(resolver, 250));
+    }
+  }
+
+  throw new Error(`O banco de dados não respondeu em ${limiteEmMs} ms`);
+}
+
 export default async function setup({ provide }) {
+  process.loadEnvFile(".env.development");
+  await aguardarBancoDeDados();
+
   const require = createRequire(import.meta.url);
   const binarioDoNext = require.resolve("next/dist/bin/next");
 
