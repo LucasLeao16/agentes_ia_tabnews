@@ -32,4 +32,5 @@ Implementação do [TabNews](https://www.tabnews.com.br) utilizando agentes de I
 - Escreva textos da interface, commits e documentação em português.
 - Mantenha as mudanças pequenas e focadas no que foi pedido.
 - Toda rota precisa de um teste E2E em `tests/`, que faz requisições ao servidor e usa o banco de dados de verdade, sem mocks.
+- O branch `main` é protegido: toda mudança entra por pull request a partir de outro branch, e o merge só é liberado com os checks ESLint, Prettier e Vitest passando.
 - Antes de concluir uma tarefa, rode `npm run format` e `npm run lint`.
