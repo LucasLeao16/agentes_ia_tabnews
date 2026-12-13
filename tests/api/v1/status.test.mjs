@@ -20,4 +20,8 @@ describe("GET /api/v1/status", () => {
       opened_connections: 1,
     });
   });
+
+  test("responde a requisição", async () => {
+    await fetch(`${urlBase}/api/v1/status`);
+  });
 });
