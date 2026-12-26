@@ -13,11 +13,9 @@ const metodosDeMock = [
   "importMock",
   "mock",
   "mockObject",
-  "setSystemTime",
   "spyOn",
   "stubEnv",
   "stubGlobal",
-  "useFakeTimers",
 ];
 
 const eslintConfig = defineConfig([
